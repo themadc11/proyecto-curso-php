@@ -63,7 +63,7 @@ class UsuarioController
 
                 $intentos = $respuesta['intentos'];
                 if ($intentos < $maxIntentos) {
-                    if ($respuesta['nombre'] == $_POST['nombre'] && $respuesta['password'] == $claveEncriptada) {
+                    if ($respuesta['nombre'] == $_POST['nombre'] && $respuesta['password'] == $_POST['clave']) {
                         session_start();
                         $_SESSION['usuarioValido'] = true;
                         $_SESSION['nombreUsuario'] = $_POST['nombre'];
